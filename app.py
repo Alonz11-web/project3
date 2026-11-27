@@ -127,4 +127,4 @@ with tab1:
                 f"• תרומת עומק מקור: `{W2_CULMEN_DEPTH} × {culmen_depth}` = **{W2_CULMEN_DEPTH * culmen_depth:.1f}**"
             )
             st.write(
-                f"• תרומת אורך סנפיר: `{W3_FLIPPER_LEN} × {flip
+                f"• תרומת אורך סנפיר: `{W3_FLIPPER_LEN} × {flip}
