@@ -30,7 +30,7 @@ def predict_mass(culmen_len, culmen_depth, flipper_len, sex_val):
     )
 
 
-# טעינת הדאטה-סט מהמחברת (עם גיבוי אוטומטי אם מריצים בענן ללא kagglehub)
+# טעינת הדאטה-סט מהמחברת (עם גיבוי אוטומטי והתאמת שמות עמודות)
 @st.cache_data
 def load_data():
     try:
@@ -41,7 +41,12 @@ def load_data():
         data = pd.read_csv(csv_path)
     except Exception:
         url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv"
-        data = pd.read_csv(url)
+        data = pd.read_csv(url).rename(
+            columns={
+                "bill_length_mm": "culmen_length_mm",
+                "bill_depth_mm": "culmen_depth_mm",
+            }
+        )
 
     data = data.dropna(
         subset=[
@@ -52,6 +57,7 @@ def load_data():
             "body_mass_g",
         ]
     ).copy()
+    data = data[data["sex"].str.strip().str.lower().isin(["male", "female"])]
     data["sex_val"] = data["sex"].apply(
         lambda x: 1 if str(x).strip().lower() == "male" else 0
     )
@@ -121,7 +127,4 @@ with tab1:
                 f"• תרומת עומק מקור: `{W2_CULMEN_DEPTH} × {culmen_depth}` = **{W2_CULMEN_DEPTH * culmen_depth:.1f}**"
             )
             st.write(
-                f"• תרומת אורך סנפיר: `{W3_FLIPPER_LEN} × {flipper_len}` = **{W3_FLIPPER_LEN * flipper_len:.1f}**"
-            )
-            st.write(
-                f"• תרומת מין ({sex}): `{W4_SEX} × {sex_val}` = **{W4_SEX
+                f"• תרומת אורך סנפיר: `{W3_FLIPPER_LEN} × {flip
